@@ -3,6 +3,14 @@
 > 売り手企業の **M&A案件を掲載**し、買い手企業・投資家・仲介担当者が **検索 → 閲覧 → 問い合わせ → 資料請求 → 商談** まで行える、フルスタックの受託MVP。
 > **Laravel REST API ＋ Nuxt 3 (SSR)** 構成。会員・管理・ロール権限・商談管理・操作ログ・自動テストまで実装済み。
 
+![Laravel](https://img.shields.io/badge/Laravel-API-FF2D20?logo=laravel&logoColor=white)
+![Nuxt 3](https://img.shields.io/badge/Nuxt_3-SSR-00DC82?logo=nuxtdotjs&logoColor=white)
+![Vue 3](https://img.shields.io/badge/Vue_3-frontend-4FC08D?logo=vuedotjs&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Pest](https://img.shields.io/badge/Tested_with-Pest_3-8BC34A)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 <!-- スクリーンショットを差し込むと訴求力が上がります（案件一覧 / 管理画面など） -->
 <!-- ![案件一覧](docs/screenshots/projects.png) -->
 
@@ -43,11 +51,12 @@
 
 ## アーキテクチャ
 
-```text
-Browser ──SSR──> Nuxt 3 (frontend) ──REST/JSON──> Laravel API (backend) ──> MySQL
-                       │                               │
-                  useApi.ts                       Sanctum 認証 / ロール Gate(can:staff)
-                  (TS composable)                 FormRequest 検証 / API Resource 整形
+```mermaid
+flowchart LR
+    B["Browser"] -->|SSR| N["Nuxt 3 (SSR)<br/>useApi.ts"]
+    N -->|REST / JSON| L["Laravel API<br/>Sanctum 認証・ロール Gate"]
+    L --> R["FormRequest 検証<br/>API Resource 整形"]
+    R --> DB[("MySQL")]
 ```
 
 ---
